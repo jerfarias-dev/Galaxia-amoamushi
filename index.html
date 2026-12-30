@@ -180,7 +180,7 @@
       <div class="portal-tag">Feliz Año Nuevo 2027</div>
       <h1 class="portal-title">Para Amo Amushi</h1>
       <p class="portal-sub">
-        Eva Noemi, preparé este rincón del cielo solo para ti. Toca el botón para encender nuestra galaxia.
+        Amo Amushi, preparé este rincón del cielo solo para ti. Toca el botón para encender nuestra galaxia.
       </p>
       <button id="enterBtn" class="portal-btn" type="button">
         Abrir la galaxia ✨
@@ -191,7 +191,7 @@
   <div id="hud">
     <div class="dedication">
       <span class="dedication-name">Amo Amushi</span>
-      <span class="dedication-sub">Eva Noemi · Feliz Año Nuevo 2027</span>
+      <span class="dedication-sub">Feliz Año Nuevo 2027 · Por siempre tuyo</span>
     </div>
     <p class="hint">Arrastra para girar · Pellizca para zoom · Toca para fuegos artificiales</p>
   </div>
@@ -213,7 +213,7 @@
       "En cada galaxia te elegiría",
       "Tu risa es mi mejor canción",
       "Juntos somos infinito",
-      "Un año más amándote, Eva Noemi",
+      "Un año más amándote, Amo Amushi",
       "Mi regalo favorito eres tú",
       "Que nunca falten nuestros sueños",
       "Todo es mejor cuando estás cerca",
@@ -242,7 +242,6 @@
     window.addEventListener("resize", resize);
     resize();
 
-    // Estrellas de fondo para portal y galaxia
     const bgStars = Array.from({ length: 240 }, () => ({
       x: Math.random(),
       y: Math.random(),
@@ -251,7 +250,6 @@
       sp: 0.01 + Math.random() * 0.025
     }));
 
-    // Partículas de galaxia en espiral 3D
     const palette = ["#ffd98e", "#fff4d6", "#ff9bc0", "#d8b4fe", "#ffe6a3"];
     const galaxyParticles = Array.from({ length: 950 }, (_, i) => {
       const arm = i % 3;
@@ -269,7 +267,6 @@
       };
     });
 
-    // Frases orbitando en 3D
     const phraseNodes = PHRASES.map((text, idx) => {
       const phi = Math.acos(1 - (2 * (idx + 0.5)) / PHRASES.length);
       const theta = Math.PI * (1 + Math.sqrt(5)) * idx;
@@ -282,7 +279,6 @@
       };
     });
 
-    // Fuegos artificiales
     const sparks = [];
     function spawnFirework(cx, cy, count = 58) {
       const colors = ["#ffd98e", "#ff9bc0", "#fff5dc", "#ffc266"];
@@ -302,7 +298,6 @@
       }
     }
 
-    // Controles táctiles y de ratón
     let rotX = 0.36;
     let rotY = 0;
     let targetRotX = 0.36;
@@ -396,7 +391,6 @@
     function animate() {
       ctx.clearRect(0, 0, width, height);
 
-      // Fondo de estrellas
       for (const s of bgStars) {
         s.tw += s.sp;
         const a = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(s.tw));
@@ -417,7 +411,6 @@
         const cosX = Math.cos(rotX);
         const sinX = Math.sin(rotX);
 
-        // Resplandor central
         const coreGrad = ctx.createRadialGradient(
           width * 0.5, height * 0.52, 4,
           width * 0.5, height * 0.52, 140 * zoom
@@ -431,7 +424,6 @@
         ctx.arc(width * 0.5, height * 0.52, 140 * zoom, 0, Math.PI * 2);
         ctx.fill();
 
-        // Partículas de la galaxia
         for (const p of galaxyParticles) {
           const pr = project(p.x, p.y, p.z, cosY, sinY, cosX, sinX);
           if (pr.scale <= 0) continue;
@@ -442,7 +434,6 @@
           ctx.fill();
         }
 
-        // Frases ordenadas por profundidad
         const projectedPhrases = phraseNodes
           .map((node) => ({
             text: node.text,
@@ -464,7 +455,6 @@
         }
         ctx.shadowBlur = 0;
 
-        // Fuegos artificiales automáticos periódicos
         autoTimer++;
         if (autoTimer % 190 === 0) {
           spawnFirework(
@@ -475,7 +465,6 @@
         }
       }
 
-      // Dibujar chispas
       for (let i = sparks.length - 1; i >= 0; i--) {
         const sp = sparks[i];
         sp.x += sp.vx;
